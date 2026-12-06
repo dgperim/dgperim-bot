@@ -1,0 +1,31 @@
+# render.yaml — Deploy do DGPerim Bot no Render (plano gratuito, Web Service)
+# O bot roda como Web Service (o plano gratuito não tem Background Worker)
+# e expõe /health na porta $PORT para o health check do Render.
+# Um ping externo a cada ~10 min mantém o serviço acordado no plano free.
+services:
+  - type: web
+    name: dgperim-bot
+    env: python
+    plan: free
+    buildCommand: pip install -r requirements.txt
+    startCommand: python bot.py
+    healthCheckPath: /health
+    envVars:
+      - key: DISCORD_TOKEN
+        sync: false
+      - key: PIX_KEY
+        sync: false
+      - key: PIX_MERCHANT_NAME
+        value: DGPerim
+      - key: PIX_MERCHANT_CITY
+        value: Sao Paulo
+      - key: GUILD_ID
+        value: "1579198183006015542"
+      - key: VENDAS_CHANNEL_ID
+        value: "1579209963644002314"
+      - key: CLIENTE_ROLE_ID
+        value: "1579199674307448862"
+      - key: SUPORTE_ROLE_ID
+        value: "1579199591360892958"
+      - key: DONO_ROLE_ID
+        value: "1579199505419600013"
